@@ -324,9 +324,9 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
               <View style={[styles.kpiIconBox, { backgroundColor: '#E8F5E9' }]}>
                 <Ionicons name="arrow-down-circle" size={16} color="#2E7D32" />
               </View>
-              <Text style={styles.kpiLabel}>Cake Income</Text>
+              <Text style={styles.kpiLabel} numberOfLines={1}>Cake Income</Text>
             </View>
-            <Text style={[styles.kpiValue, { color: '#2E7D32' }]}>
+            <Text style={[styles.kpiValue, { color: '#2E7D32' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
               +${totals.totalIncome.toFixed(2)}
             </Text>
             <Text style={styles.kpiSubCaption}>Pure cake sales</Text>
@@ -338,9 +338,9 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
               <View style={[styles.kpiIconBox, { backgroundColor: '#FFEBEE' }]}>
                 <Ionicons name="arrow-up-circle" size={16} color="#C62828" />
               </View>
-              <Text style={styles.kpiLabel}>Expenses</Text>
+              <Text style={styles.kpiLabel} numberOfLines={1}>Expenses</Text>
             </View>
-            <Text style={[styles.kpiValue, { color: '#C62828' }]}>
+            <Text style={[styles.kpiValue, { color: '#C62828' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
               -${totals.totalExpenses.toFixed(2)}
             </Text>
             <Text style={styles.kpiSubCaption}>Ingredients & Supplies</Text>
@@ -355,9 +355,9 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
               <View style={[styles.kpiIconBox, { backgroundColor: '#FFF3E0' }]}>
                 <Ionicons name="bicycle" size={16} color="#E65100" />
               </View>
-              <Text style={styles.kpiLabel}>Delivery</Text>
+              <Text style={styles.kpiLabel} numberOfLines={1}>Delivery</Text>
             </View>
-            <Text style={[styles.kpiValue, { color: '#E65100' }]}>
+            <Text style={[styles.kpiValue, { color: '#E65100' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
               -${totals.totalDelivery.toFixed(2)}
             </Text>
             <Text style={styles.kpiSubCaption}>Courier & Driver fees</Text>
@@ -369,9 +369,9 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
               <View style={[styles.kpiIconBox, { backgroundColor: '#FEF3C7' }]}>
                 <Ionicons name="time-outline" size={16} color="#D97706" />
               </View>
-              <Text style={styles.kpiLabel}>Pending Balance</Text>
+              <Text style={styles.kpiLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>Pending Balance</Text>
             </View>
-            <Text style={[styles.kpiValue, { color: '#D97706' }]}>
+            <Text style={[styles.kpiValue, { color: '#D97706' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
               ${totals.pendingBalance.toFixed(2)}
             </Text>
             <Text style={styles.kpiSubCaption}>Unpaid remaining due</Text>
@@ -388,19 +388,26 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
               name={totals.netProfit >= 0 ? 'wallet-outline' : 'warning-outline'}
               size={18}
               color={totals.netProfit >= 0 ? '#1B5E20' : '#B71C1C'}
-              style={{ marginRight: 8 }}
+              style={{ marginRight: 8, flexShrink: 0 }}
             />
-            <View>
-              <Text style={styles.netProfitLabel}>Net Cake Profit (Excluding Delivery)</Text>
-              <Text style={styles.netProfitSubtitle}>
-                Margin: {totals.profitMargin}% • Cake Income minus Baking Expenses
+            <View style={styles.netProfitTextWrap}>
+              <Text style={styles.netProfitLabel} numberOfLines={2}>
+                Net Cake Profit (Excl. Delivery)
+              </Text>
+              <Text style={styles.netProfitSubtitle} numberOfLines={2}>
+                Margin: {totals.profitMargin}% • Cake Income minus Expenses
               </Text>
             </View>
           </View>
-          <Text style={[
-            styles.netProfitValue,
-            { color: totals.netProfit >= 0 ? '#1B5E20' : '#B71C1C' },
-          ]}>
+          <Text
+            style={[
+              styles.netProfitValue,
+              { color: totals.netProfit >= 0 ? '#1B5E20' : '#B71C1C' },
+            ]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
             ${totals.netProfit.toFixed(2)}
           </Text>
         </View>
@@ -658,6 +665,8 @@ const styles = StyleSheet.create({
   },
   kpiCard: {
     flex: 1,
+    minWidth: 0,
+    overflow: 'hidden',
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     padding: 12,
@@ -679,7 +688,8 @@ const styles = StyleSheet.create({
     marginRight: 7,
   },
   kpiLabel: {
-    fontSize: 12,
+    flex: 1,
+    fontSize: 11,
     fontWeight: '700',
     color: Theme.colors.textSecondary,
     textTransform: 'uppercase',
@@ -703,6 +713,7 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 14,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   netProfitPositive: {
     backgroundColor: '#E8F5E9',
@@ -713,8 +724,15 @@ const styles = StyleSheet.create({
     borderColor: '#FFCDD2',
   },
   netProfitLeft: {
+    flex: 1,
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
+    marginRight: 10,
+  },
+  netProfitTextWrap: {
+    flex: 1,
+    minWidth: 0,
   },
   netProfitLabel: {
     fontSize: 14,
@@ -727,9 +745,12 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   netProfitValue: {
-    fontSize: 19,
+    fontSize: 18,
     fontWeight: '900',
     fontVariant: ['tabular-nums'],
+    flexShrink: 0,
+    maxWidth: '40%',
+    textAlign: 'right',
   },
   filterRow: {
     flexDirection: 'row',

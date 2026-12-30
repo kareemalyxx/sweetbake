@@ -140,26 +140,25 @@ export const RevenueTracker: React.FC<RevenueTrackerProps> = ({ orders, isDarkMo
         }}
       >
         <View style={styles.header}>
-          <View>
+          <View style={styles.headerLeft}>
             <View style={styles.titleRow}>
               <Ionicons
                 name="trending-up"
                 size={16}
                 color={Theme.colors.deepRose}
-                style={{ marginRight: 6 }}
               />
-              <Text style={styles.title}>{monthName} Financials</Text>
+              <Text style={styles.title} numberOfLines={1}>{monthName} Financials</Text>
               <View style={styles.tapToViewPill}>
                 <Ionicons name="bar-chart-outline" size={10} color={Theme.colors.deepRose} />
-                <Text style={styles.tapToViewText}>View Trends</Text>
+                <Text style={styles.tapToViewText}>Trends</Text>
               </View>
             </View>
-            <Text style={styles.totalText}>Total: ${totalRevenue.toFixed(2)}</Text>
+            <Text style={styles.totalText} numberOfLines={1}>Total: ${totalRevenue.toFixed(2)}</Text>
           </View>
 
           {totalRevenue > 0 && (
             <View style={styles.percentBadge}>
-              <Text style={styles.percentText}>{fulfilledPercent}% Fulfilled</Text>
+              <Text style={styles.percentText} numberOfLines={1}>{fulfilledPercent}% Fulfilled</Text>
             </View>
           )}
         </View>
@@ -169,45 +168,54 @@ export const RevenueTracker: React.FC<RevenueTrackerProps> = ({ orders, isDarkMo
           <View style={[styles.progressFill, { width: `${fulfilledPercent}%` }]} />
         </View>
 
-        {/* Financial Split Cards */}
+        {/* Financial Split Cards (Stacked for overflow-free large numbers) */}
         <View style={styles.row}>
           {/* Pipeline Card */}
           <View style={styles.subCard}>
-            <View style={[styles.iconCircle, { backgroundColor: Theme.colors.status.pending }]}>
-              <Ionicons name="hourglass" size={13} color={Theme.colors.status.pendingDark} />
+            <View style={styles.subCardHeader}>
+              <View style={[styles.iconCircle, { backgroundColor: Theme.colors.status.pending }]}>
+                <Ionicons name="hourglass" size={11} color={Theme.colors.status.pendingDark} />
+              </View>
+              <Text style={styles.subLabel} numberOfLines={1}>Pipeline</Text>
             </View>
-            <View>
-              <Text style={styles.subLabel}>In Pipeline</Text>
-              <Text style={styles.subValue}>${pendingRevenue.toFixed(2)}</Text>
-            </View>
+            <Text style={styles.subValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65}>
+              ${pendingRevenue.toFixed(2)}
+            </Text>
           </View>
 
           {/* Delivered Card */}
           <View style={styles.subCard}>
-            <View style={[styles.iconCircle, { backgroundColor: Theme.colors.status.delivered }]}>
-              <Ionicons name="checkmark" size={13} color={Theme.colors.status.deliveredDark} />
+            <View style={styles.subCardHeader}>
+              <View style={[styles.iconCircle, { backgroundColor: Theme.colors.status.delivered }]}>
+                <Ionicons name="checkmark" size={11} color={Theme.colors.status.deliveredDark} />
+              </View>
+              <Text style={styles.subLabel} numberOfLines={1}>Delivered</Text>
             </View>
-            <View>
-              <Text style={styles.subLabel}>Delivered</Text>
-              <Text style={styles.subValue}>${completedRevenue.toFixed(2)}</Text>
-            </View>
+            <Text style={styles.subValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65}>
+              ${completedRevenue.toFixed(2)}
+            </Text>
           </View>
 
           {/* Net Profit Card */}
           <View style={styles.subCard}>
-            <View style={[styles.iconCircle, { backgroundColor: netProfit >= 0 ? '#E8F5E9' : '#FFEBEE' }]}>
-              <Ionicons
-                name={netProfit >= 0 ? 'cash-outline' : 'trending-down'}
-                size={13}
-                color={netProfit >= 0 ? '#2E7D32' : '#C62828'}
-              />
+            <View style={styles.subCardHeader}>
+              <View style={[styles.iconCircle, { backgroundColor: netProfit >= 0 ? '#E8F5E9' : '#FFEBEE' }]}>
+                <Ionicons
+                  name={netProfit >= 0 ? 'cash-outline' : 'trending-down'}
+                  size={11}
+                  color={netProfit >= 0 ? '#2E7D32' : '#C62828'}
+                />
+              </View>
+              <Text style={styles.subLabel} numberOfLines={1}>Profit</Text>
             </View>
-            <View>
-              <Text style={styles.subLabel}>Net Profit</Text>
-              <Text style={[styles.subValue, { color: netProfit >= 0 ? '#2E7D32' : '#C62828' }]}>
-                ${netProfit.toFixed(2)}
-              </Text>
-            </View>
+            <Text
+              style={[styles.subValue, { color: netProfit >= 0 ? '#2E7D32' : '#C62828' }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.65}
+            >
+              ${netProfit.toFixed(2)}
+            </Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -366,12 +374,18 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     marginBottom: 10,
+    gap: 8,
+  },
+  headerLeft: {
+    flex: 1,
+    minWidth: 0,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
     gap: 6,
   },
   title: {
@@ -404,6 +418,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: Theme.borderRadius.pill,
+    flexShrink: 0,
   },
   percentText: {
     fontSize: 11,
@@ -424,25 +439,33 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 8,
   },
   subCard: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
+    minWidth: 0,
+    overflow: 'hidden',
     backgroundColor: Theme.colors.warmIvory,
     borderRadius: Theme.borderRadius.input,
-    padding: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    gap: 6,
+  },
+  subCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   iconCircle: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 8,
+    flexShrink: 0,
   },
   subLabel: {
+    flex: 1,
     fontSize: 11,
     color: Theme.colors.textSecondary,
     fontWeight: '600',
