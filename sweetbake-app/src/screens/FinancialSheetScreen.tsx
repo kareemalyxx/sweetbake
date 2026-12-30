@@ -765,7 +765,7 @@ const styles = StyleSheet.create({
     borderColor: '#E65100',
   },
   filterChipText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: Theme.colors.textSecondary,
   },
@@ -784,7 +784,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingTop: 6,
-    paddingBottom: 24,
+    paddingBottom: 36,
   },
   txRow: {
     flexDirection: 'row',
@@ -822,6 +822,7 @@ const styles = StyleSheet.create({
   txAmount: {
     fontSize: 16,
     fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   txBottomLine: {
     flexDirection: 'row',
@@ -871,11 +872,12 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   emptySubtitle: {
-    fontSize: 12,
+    fontSize: 13,
     color: Theme.colors.textSecondary,
     textAlign: 'center',
     marginTop: 4,
     paddingHorizontal: 20,
+    lineHeight: 18,
   },
 });
 

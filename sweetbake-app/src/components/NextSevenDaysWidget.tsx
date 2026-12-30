@@ -60,6 +60,9 @@ export const NextSevenDaysWidget: React.FC<NextSevenDaysWidgetProps> = ({
         {selectedDateFilter ? (
           <TouchableOpacity
             style={styles.clearFilterBtn}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            accessibilityRole="button"
+            accessibilityLabel="Show all upcoming bakes"
             onPress={() => {
               triggerHaptic.selection();
               onSelectDate(null);
@@ -88,6 +91,9 @@ export const NextSevenDaysWidget: React.FC<NextSevenDaysWidgetProps> = ({
             <TouchableOpacity
               key={idx}
               activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityState={{ selected: !!isSelected }}
+              accessibilityLabel={`${item.date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric' })}, ${item.count} bakes`}
               style={[
                 styles.dayPill,
                 isToday && !isSelected && styles.dayPillToday,

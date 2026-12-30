@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -68,19 +68,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     })
     .sort((a, b) => new Date(a.deliveryDate).getTime() - new Date(b.deliveryDate).getTime());
 
-  const handleEdit = (order: CakeOrder) => {
+  const handleEdit = useCallback((order: CakeOrder) => {
     triggerHaptic.light();
     setOrderToEdit(order);
     setIsModalVisible(true);
-  };
+  }, []);
 
-  const handleCreate = () => {
+  const handleCreate = useCallback(() => {
     triggerHaptic.medium();
     setOrderToEdit(null);
     setIsModalVisible(true);
-  };
+  }, []);
 
-  const handleDeletePrompt = (order: CakeOrder) => {
+  const handleDeletePrompt = useCallback((order: CakeOrder) => {
     triggerHaptic.warning();
     Alert.alert(
       'Delete Order',
@@ -94,7 +94,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         },
       ]
     );
-  };
+  }, [onDeleteOrder]);
 
   return (
     <View style={styles.container}>
@@ -152,6 +152,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               <TouchableOpacity
                 key={status}
                 style={[styles.filterChip, isSelected && styles.filterChipActive]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: isSelected }}
+                accessibilityLabel={`${status} orders, ${count}`}
                 onPress={() => {
                   triggerHaptic.selection();
                   setSelectedFilter(status);
@@ -217,6 +220,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       <TouchableOpacity
         style={styles.fab}
         activeOpacity={0.85}
+        accessibilityRole="button"
+        accessibilityLabel="Create new cake order"
         onPress={handleCreate}
       >
         <Ionicons name="add" size={28} color="#FFFFFF" />
@@ -315,10 +320,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: Theme.colors.roseGold,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
-    elevation: 6,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.24,
+    shadowRadius: 8,
+    elevation: 4,
   },
 });
 
