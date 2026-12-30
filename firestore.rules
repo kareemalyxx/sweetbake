@@ -31,17 +31,18 @@ service cloud.firestore {
     //   - customRequirements: string (optional, 0..3000 chars)
     //   - status: string (required, enum: 'Pending'|'Baking'|'Decorating'|'Delivered')
     //   - quotedPrice: number (required, >= 0, <= 1000000)
-    //   - downPayment: number (optional, >= 0, <= quotedPrice)
+    //   - downPayment: number (optional, >= 0, <= quotedPrice + deliveryCost when deliveryCost >= 0)
     //   - remainingPayment: number (optional, >= 0)
     //   - fulfillmentType: string (optional, enum: 'Pickup'|'Delivery')
     //   - location: string (optional, 0..300 chars)
+    //   - customerInstagram: string (optional, 0..300 chars)
     //   - reminderEnabled: bool (optional)
     //   - reminders: map of reminder labels to trigger timestamps/ISO dates (optional, max 20 entries)
     //   - addons: map of addon name to boolean status (optional, max 30 entries) or legacy list of strings
     //   - referenceImages: list of strings (optional, max 10 URLs/URIs, each <= 2000 chars)
-    //   - createdAt: timestamp or string (required on create, immutable)
+    //   - createdAt: timestamp or string (optional on legacy root docs, immutable)
     //   - updatedAt: timestamp or string (optional)
-    //   - userId: string (optional, if present must equal request.auth.uid and remain immutable)
+    //   - userId: string (optional, if present requires authentication and must equal request.auth.uid; immutable)
     //
     // Collection: /requirements/{reqId} (and /users/{userId}/requirements/{reqId})
     // Document ID: Auto-generated or UUID string
@@ -54,19 +55,20 @@ service cloud.firestore {
     //   - expenseDate: timestamp or string (optional, valid timestamp or ISO-8601 string)
     //   - createdAt: timestamp or string (required on create, immutable)
     //   - updatedAt: timestamp or string (optional)
-    //   - userId: string (optional, if present must equal request.auth.uid and remain immutable)
+    //   - userId: string (optional, if present requires authentication and must equal request.auth.uid; immutable)
     //
     // Collection: /expenses/{expenseId}
     // Document ID: Auto-generated or UUID string
     // Fields:
     //   - id: string (optional, 0..100 chars, immutable)
     //   - orderId: string (optional, 0..100 chars)
+    //   - requirementId: string (optional, 0..100 chars)
     //   - amount: number (required, >= 0, <= 1000000)
     //   - notes: string (optional, 0..500 chars)
     //   - date: timestamp or string (required, valid timestamp or ISO-8601 string)
-    //   - createdAt: timestamp or string (required on create, immutable)
+    //   - createdAt: timestamp or string (optional, immutable)
     //   - updatedAt: timestamp or string (optional)
-    //   - userId: string (optional, 0..100 chars)
+    //   - userId: string (optional, if present requires authentication and must equal request.auth.uid; immutable)
     //
     // Collection: /customers/{customerId}
     // Document ID: Auto-generated or UUID string
@@ -74,13 +76,13 @@ service cloud.firestore {
     //   - id: string (optional, 0..100 chars, immutable)
     //   - name: string (required, 1..150 chars)
     //   - phone: string (optional, 0..40 chars)
-    //   - instagram: string (optional, 0..60 chars)
+    //   - instagram: string (optional, 0..300 chars)
     //   - defaultLocation: string (optional, 0..300 chars)
     //   - orderCount: number (optional, >= 0)
     //   - totalSpent: number (optional, >= 0, <= 100000000)
     //   - lastOrderId: string (optional, 0..100 chars)
     //   - lastOrderDate: timestamp or string (optional, valid timestamp or ISO-8601 string)
-    //   - createdAt: timestamp or string (optional)
+    //   - createdAt: timestamp or string (optional, immutable)
     //   - updatedAt: timestamp or string (optional)
     //
     // Collection: /deliveryCouriers/{courierId}
@@ -138,15 +140,12 @@ service cloud.firestore {
         email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
 
+    // NOTE: Regex enforces format and numeric ranges (month 01..12, day 01..31),
+    // not calendar-specific lengths (e.g., Feb 30). Prefer Firestore timestamps.
     function isValidTimestampOrIsoDate(val) {
       return (val is timestamp) ||
-        (val is string && val.size() <= 50 && val.matches("^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:?\\d{2})?)?$"));
-    }
-
-    function isValidStringList(listVal, maxSize, maxItemLen) {
-      return listVal is list &&
-        listVal.size() <= maxSize &&
-        listVal.hasOnly([]) == false ? true : true; // CEL type check and size constraint
+        (val is string && val.size() <= 50 &&
+         val.matches("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])(T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"));
     }
 
     // ===============================================================
@@ -199,7 +198,15 @@ service cloud.firestore {
         (!('courierId' in data) || (data.courierId is string && data.courierId.size() <= 100)) &&
         (!('cakeSize' in data) || (data.cakeSize is string && data.cakeSize.size() <= 50)) &&
         (!('customRequirements' in data) || (data.customRequirements is string && data.customRequirements.size() <= 3000)) &&
-        (!('downPayment' in data) || (data.downPayment is number && data.downPayment >= 0 && data.downPayment <= data.quotedPrice)) &&
+        (!('downPayment' in data) || (
+          data.downPayment is number &&
+          data.downPayment >= 0 &&
+          data.downPayment <= data.quotedPrice + (
+            ('deliveryCost' in data && data.deliveryCost is number && data.deliveryCost >= 0)
+              ? data.deliveryCost
+              : 0
+          )
+        )) &&
         (!('remainingPayment' in data) || (data.remainingPayment is number && data.remainingPayment >= 0 && data.remainingPayment <= 1000000)) &&
         (!('expenses' in data) || (data.expenses is list && data.expenses.size() <= 50)) &&
         (!('fulfillmentType' in data) || data.fulfillmentType in validFulfillment) &&
@@ -209,13 +216,13 @@ service cloud.firestore {
         (!('deliveryPhone' in data) || (data.deliveryPhone is string && data.deliveryPhone.size() <= 40)) &&
         (!('deliveryHandoverTime' in data) || isValidTimestampOrIsoDate(data.deliveryHandoverTime)) &&
         (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 40)) &&
-        (!('customerInstagram' in data) || (data.customerInstagram is string && data.customerInstagram.size() <= 60)) &&
+        (!('customerInstagram' in data) || (data.customerInstagram is string && data.customerInstagram.size() <= 300)) &&
         (!('reminderEnabled' in data) || data.reminderEnabled is bool) &&
         (!('reminders' in data) || (data.reminders is map && data.reminders.size() <= 20)) &&
         (!('addons' in data) || (data.addons is map && data.addons.size() <= 30) || (data.addons is list && data.addons.size() <= 30)) &&
         (!('referenceImages' in data) || (data.referenceImages is list && data.referenceImages.size() <= 10)) &&
         (!('updatedAt' in data) || isValidTimestampOrIsoDate(data.updatedAt)) &&
-        (!('userId' in data) || (data.userId is string && data.userId == request.auth.uid));
+        (!('userId' in data) || (isAuthenticated() && data.userId is string && data.userId == request.auth.uid));
     }
 
     // ===============================================================
@@ -241,7 +248,7 @@ service cloud.firestore {
         (!('expenseAmount' in data) || (data.expenseAmount is number && data.expenseAmount >= 0 && data.expenseAmount <= 1000000)) &&
         (!('expenseDate' in data) || isValidTimestampOrIsoDate(data.expenseDate)) &&
         (!('updatedAt' in data) || isValidTimestampOrIsoDate(data.updatedAt)) &&
-        (!('userId' in data) || (data.userId is string && data.userId == request.auth.uid));
+        (!('userId' in data) || (isAuthenticated() && data.userId is string && data.userId == request.auth.uid));
     }
 
     // ===============================================================
@@ -249,7 +256,7 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidExpense(data) {
-      let allowed = ['id', 'orderId', 'amount', 'notes', 'date', 'createdAt', 'updatedAt', 'userId'];
+      let allowed = ['id', 'orderId', 'requirementId', 'amount', 'notes', 'date', 'createdAt', 'updatedAt', 'userId'];
       return hasOnlyAllowedFields(allowed) &&
         hasRequiredFields(['amount', 'date']) &&
         data.amount is number && data.amount >= 0 && data.amount <= 1000000 &&
@@ -258,8 +265,9 @@ service cloud.firestore {
         (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
         (!('updatedAt' in data) || isValidTimestampOrIsoDate(data.updatedAt)) &&
         (!('orderId' in data) || (data.orderId is string && data.orderId.size() <= 100)) &&
+        (!('requirementId' in data) || (data.requirementId is string && data.requirementId.size() <= 100)) &&
         (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
-        (!('userId' in data) || (data.userId is string && data.userId.size() <= 100));
+        (!('userId' in data) || (isAuthenticated() && data.userId is string && data.userId == request.auth.uid));
     }
 
     // ===============================================================
@@ -273,7 +281,7 @@ service cloud.firestore {
         data.name is string && data.name.size() > 0 && data.name.size() <= 150 &&
         (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
         (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
-        (!('instagram' in data) || (data.instagram is string && data.instagram.size() <= 60)) &&
+        (!('instagram' in data) || (data.instagram is string && data.instagram.size() <= 300)) &&
         (!('defaultLocation' in data) || (data.defaultLocation is string && data.defaultLocation.size() <= 300)) &&
         (!('orderCount' in data) || (data.orderCount is number && data.orderCount >= 0)) &&
         (!('totalSpent' in data) || (data.totalSpent is number && data.totalSpent >= 0 && data.totalSpent <= 100000000)) &&
@@ -319,55 +327,61 @@ service cloud.firestore {
 
     // ===============================================================
     // Security Rules Match Blocks (Single Bakery Kitchen Architecture)
-    // Direct root collections: /orders, /requirements, and /expenses
+    // Direct root collections: /orders, /requirements, /expenses,
+    // /customers, /deliveryCouriers, and /config
+    //
+    // NOTE (Option B): Authentication gating on root collections is
+    // intentionally deferred to stay compatible with the app's current
+    // unauthenticated usage. All writes still enforce strict schema,
+    // type, size, range, and immutable-field validation.
     // ===============================================================
 
-    // Root-level orders collection for the bakery
+    // Root-level orders collection for the bakery (auth gating deferred per Option B)
     match /orders/{orderId} {
       allow read: if true;
       allow create: if isValidOrder(request.resource.data);
       allow update: if isValidOrder(request.resource.data) &&
-        areImmutableFieldsUnchanged(['id']);
+        areImmutableFieldsUnchanged(['id', 'createdAt', 'userId']);
       allow delete: if true;
     }
 
-    // Root-level requirements / checklist collection for the bakery
+    // Root-level requirements / checklist collection for the bakery (auth gating deferred per Option B)
     match /requirements/{reqId} {
       allow read: if true;
       allow create: if isValidRequirement(request.resource.data);
       allow update: if isValidRequirement(request.resource.data) &&
-        areImmutableFieldsUnchanged(['createdAt', 'id']);
+        areImmutableFieldsUnchanged(['id', 'createdAt', 'userId']);
       allow delete: if true;
     }
 
-    // Root-level expenses collection for the bakery
+    // Root-level expenses collection for the bakery (auth gating deferred per Option B)
     match /expenses/{expenseId} {
       allow read: if true;
       allow create: if isValidExpense(request.resource.data);
       allow update: if isValidExpense(request.resource.data) &&
-        areImmutableFieldsUnchanged(['id']);
+        areImmutableFieldsUnchanged(['id', 'createdAt', 'userId']);
       allow delete: if true;
     }
 
-    // Root-level customers collection for the bakery
+    // Root-level customers collection for the bakery (auth gating deferred per Option B)
     match /customers/{customerId} {
       allow read: if true;
       allow create: if isValidCustomer(request.resource.data);
       allow update: if isValidCustomer(request.resource.data) &&
-        areImmutableFieldsUnchanged(['id']);
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
       allow delete: if true;
     }
 
-    // Root-level deliveryCouriers collection for the bakery
+    // Root-level deliveryCouriers collection for the bakery (auth gating deferred per Option B)
     match /deliveryCouriers/{courierId} {
       allow read: if true;
       allow create: if isValidCourier(request.resource.data);
       allow update: if isValidCourier(request.resource.data) &&
-        areImmutableFieldsUnchanged(['id']);
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
       allow delete: if true;
     }
 
-    // Root-level remote bakery options / config collection
+    // Root-level remote bakery options / config collection (auth gating deferred per Option B)
     match /config/{configId} {
       allow read: if true;
       allow create: if isValidConfig(request.resource.data);
@@ -385,14 +399,14 @@ service cloud.firestore {
       match /orders/{orderId} {
         allow read: if isOwner(userId);
         allow create: if isOwner(userId) && isValidOrder(request.resource.data);
-        allow update: if isOwner(userId) && isValidOrder(request.resource.data) && areImmutableFieldsUnchanged(['id']);
+        allow update: if isOwner(userId) && isValidOrder(request.resource.data) && areImmutableFieldsUnchanged(['id', 'createdAt', 'userId']);
         allow delete: if isOwner(userId);
       }
 
       match /requirements/{reqId} {
         allow read: if isOwner(userId);
         allow create: if isOwner(userId) && isValidRequirement(request.resource.data);
-        allow update: if isOwner(userId) && isValidRequirement(request.resource.data) && areImmutableFieldsUnchanged(['createdAt', 'id']);
+        allow update: if isOwner(userId) && isValidRequirement(request.resource.data) && areImmutableFieldsUnchanged(['id', 'createdAt', 'userId']);
         allow delete: if isOwner(userId);
       }
     }
