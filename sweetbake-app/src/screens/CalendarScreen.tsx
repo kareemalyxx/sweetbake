@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -47,20 +47,32 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
     setCurrentDate(new Date(year, month + 1, 1));
   };
 
-  // Filter orders for the selected day in current month & year
-  const ordersOnSelectedDay = orders.filter((o) => {
-    const d = new Date(o.deliveryDate);
-    return (
-      d.getFullYear() === year &&
-      d.getMonth() === month &&
-      d.getDate() === selectedDay
-    );
-  });
+  const monthDayOrdersMap = useMemo(() => {
+    const map = new Map<number, CakeOrder[]>();
+    orders.forEach((o) => {
+      const d = new Date(o.deliveryDate);
+      if (d.getFullYear() === year && d.getMonth() === month) {
+        const day = d.getDate();
+        const existing = map.get(day);
+        if (existing) {
+          existing.push(o);
+        } else {
+          map.set(day, [o]);
+        }
+      }
+    });
+    return map;
+  }, [orders, year, month]);
 
-  const monthOrdersCount = orders.filter((o) => {
-    const d = new Date(o.deliveryDate);
-    return d.getFullYear() === year && d.getMonth() === month;
-  }).length;
+  const ordersOnSelectedDay = monthDayOrdersMap.get(selectedDay) || [];
+
+  const monthOrdersCount = useMemo(() => {
+    let count = 0;
+    monthDayOrdersMap.forEach((dayList) => {
+      count += dayList.length;
+    });
+    return count;
+  }, [monthDayOrdersMap]);
 
   const monthNames = [
     'January', 'February', 'March', 'April', 'May', 'June',
@@ -68,16 +80,7 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
   ];
   const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-  const getDotsForDay = (day: number) => {
-    return orders.filter((o) => {
-      const d = new Date(o.deliveryDate);
-      return (
-        d.getFullYear() === year &&
-        d.getMonth() === month &&
-        d.getDate() === day
-      );
-    });
-  };
+  const getDotsForDay = (day: number) => monthDayOrdersMap.get(day) || [];
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -95,10 +98,22 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
           </View>
 
           <View style={styles.navButtons}>
-            <TouchableOpacity onPress={prevMonth} style={styles.navBtn}>
+            <TouchableOpacity
+              onPress={prevMonth}
+              style={styles.navBtn}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel="Previous month"
+            >
               <Ionicons name="chevron-back" size={16} color={Theme.colors.deepRose} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={nextMonth} style={styles.navBtn}>
+            <TouchableOpacity
+              onPress={nextMonth}
+              style={styles.navBtn}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel="Next month"
+            >
               <Ionicons name="chevron-forward" size={16} color={Theme.colors.deepRose} />
             </TouchableOpacity>
           </View>

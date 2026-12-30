@@ -132,6 +132,8 @@ export const RevenueTracker: React.FC<RevenueTrackerProps> = ({ orders, isDarkMo
       <TouchableOpacity
         style={styles.card}
         activeOpacity={0.88}
+        accessibilityRole="button"
+        accessibilityLabel={`Open ${monthName} financial analytics`}
         onPress={() => {
           triggerHaptic.selection();
           setShowAnalysisModal(true);
@@ -217,6 +219,10 @@ export const RevenueTracker: React.FC<RevenueTrackerProps> = ({ orders, isDarkMo
         presentationStyle="pageSheet"
       >
         <SafeAreaView style={styles.modalContainer}>
+          {/* iOS Sheet Grabber */}
+          <View style={styles.sheetGrabberWrap}>
+            <View style={styles.sheetGrabber} />
+          </View>
           {/* Modal Header */}
           <View style={styles.modalHeader}>
             <View>
@@ -225,6 +231,9 @@ export const RevenueTracker: React.FC<RevenueTrackerProps> = ({ orders, isDarkMo
             </View>
             <TouchableOpacity
               style={styles.closeBtn}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityRole="button"
+              accessibilityLabel="Close analytics"
               onPress={() => setShowAnalysisModal(false)}
             >
               <Ionicons name="close" size={22} color={Theme.colors.textDark} />
@@ -380,7 +389,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   tapToViewText: {
-    fontSize: 9,
+    fontSize: 10,
     fontWeight: '800',
     color: Theme.colors.deepRose,
   },
@@ -388,6 +397,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Theme.colors.textSecondary,
     marginTop: 2,
+    fontVariant: ['tabular-nums'],
   },
   percentBadge: {
     backgroundColor: Theme.colors.lavenderLight,
@@ -441,10 +451,23 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     color: Theme.colors.textDark,
+    fontVariant: ['tabular-nums'],
   },
   modalContainer: {
     flex: 1,
     backgroundColor: Theme.colors.cream,
+  },
+  sheetGrabberWrap: {
+    alignItems: 'center',
+    paddingTop: 8,
+    paddingBottom: 2,
+    backgroundColor: Theme.colors.white,
+  },
+  sheetGrabber: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: '#D6CDD2',
   },
   modalHeader: {
     flexDirection: 'row',

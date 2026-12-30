@@ -13,6 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder, OrderExpense, GeneralRequirement } from '../types';
 import { Theme } from '../theme';
 import { triggerHaptic } from '../services/haptics';
+import { getRemainingBalance } from '../utils/calculations';
 
 interface FinancialSheetScreenProps {
   orders: CakeOrder[];
@@ -216,12 +217,7 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
           o.status !== 'Delivered'
         );
       })
-      .reduce((sum, o) => {
-        const remaining = typeof o.remainingPayment === 'number'
-          ? o.remainingPayment
-          : Math.max(0, (o.quotedPrice || 0) - (o.downPayment || 0));
-        return sum + remaining;
-      }, 0);
+      .reduce((sum, o) => sum + getRemainingBalance(o), 0);
 
     const receivedIncome = orders
       .filter((o) => {
@@ -691,6 +687,7 @@ const styles = StyleSheet.create({
   kpiValue: {
     fontSize: 18,
     fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   kpiSubCaption: {
     fontSize: 10,
@@ -732,6 +729,7 @@ const styles = StyleSheet.create({
   netProfitValue: {
     fontSize: 19,
     fontWeight: '900',
+    fontVariant: ['tabular-nums'],
   },
   filterRow: {
     flexDirection: 'row',
@@ -767,7 +765,7 @@ const styles = StyleSheet.create({
     borderColor: '#E65100',
   },
   filterChipText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: Theme.colors.textSecondary,
   },
@@ -786,7 +784,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingTop: 6,
-    paddingBottom: 24,
+    paddingBottom: 36,
   },
   txRow: {
     flexDirection: 'row',
@@ -824,6 +822,7 @@ const styles = StyleSheet.create({
   txAmount: {
     fontSize: 16,
     fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   txBottomLine: {
     flexDirection: 'row',
@@ -873,11 +872,12 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   emptySubtitle: {
-    fontSize: 12,
+    fontSize: 13,
     color: Theme.colors.textSecondary,
     textAlign: 'center',
     marginTop: 4,
     paddingHorizontal: 20,
+    lineHeight: 18,
   },
 });
 

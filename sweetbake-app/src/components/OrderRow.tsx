@@ -6,6 +6,7 @@ import { Theme } from '../theme';
 import { StatusPill } from './StatusPill';
 import { NotificationService } from '../services/notifications';
 import { triggerHaptic } from '../services/haptics';
+import { getDeliveryFee, getRemainingBalance } from '../utils/calculations';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -18,7 +19,7 @@ interface OrderRowProps {
   onDelete: () => void;
 }
 
-export const OrderRow: React.FC<OrderRowProps> = ({
+export const OrderRow: React.FC<OrderRowProps> = React.memo(({
   order,
   onPress,
   onQuickAdvance,
@@ -40,10 +41,8 @@ export const OrderRow: React.FC<OrderRowProps> = ({
     Decorating: 'Deliver',
   };
 
-  const deliveryFee = order.fulfillmentType === 'Delivery' ? (order.deliveryCost || 0) : 0;
-  const remaining = order.remainingPayment !== undefined
-    ? order.remainingPayment
-    : Math.max(0, order.quotedPrice + deliveryFee - (order.downPayment || 0));
+  const deliveryFee = getDeliveryFee(order);
+  const remaining = getRemainingBalance(order);
   const totalExpenses = (order.expenses || []).reduce((sum, e) => sum + (e.amount || 0), 0);
   const profit = order.quotedPrice - totalExpenses;
 
@@ -58,6 +57,9 @@ export const OrderRow: React.FC<OrderRowProps> = ({
       style={styles.container}
       activeOpacity={0.92}
       onPress={toggleExpand}
+      accessibilityRole="button"
+      accessibilityLabel={`Order for ${order.customerName}, ${order.status}`}
+      accessibilityHint={isExpanded ? 'Collapses order details' : 'Expands order details'}
     >
       {/* Row 1: Customer Full Name (80% width) + Expand/Collapse Indicator */}
       <View style={styles.nameHeaderRow}>
@@ -349,7 +351,7 @@ export const OrderRow: React.FC<OrderRowProps> = ({
       )}
     </TouchableOpacity>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -392,6 +394,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '800',
     color: Theme.colors.deepRose,
+    fontVariant: ['tabular-nums'],
   },
   // Row 2: 4 Action Buttons
   actionButtonsRow: {
@@ -629,6 +632,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     color: Theme.colors.textDark,
+    fontVariant: ['tabular-nums'],
   },
   imageGallerySection: {
     marginTop: 4,

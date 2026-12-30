@@ -3,7 +3,7 @@ import { Linking, Alert, Platform, Clipboard } from 'react-native';
 import { CakeOrder, ReminderTiming } from '../types';
 
 // Safely resolve Expo Notifications with lazy loading to prevent Metro module resolution / stale cache crashes
-let Notifications: typeof import('expo-notifications') | null = null;
+let Notifications: any = null;
 try {
   Notifications = require('expo-notifications');
   if (Notifications && typeof Notifications.setNotificationHandler === 'function') {

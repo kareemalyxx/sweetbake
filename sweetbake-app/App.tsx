@@ -21,6 +21,7 @@ import { AuthModal } from './src/components/AuthModal';
 import { User } from 'firebase/auth';
 import { Theme } from './src/theme';
 import { triggerHaptic } from './src/services/haptics';
+import { matchesRequirementExpense } from './src/utils/calculations';
 
 // Screens
 import { DashboardScreen } from './src/screens/DashboardScreen';
@@ -600,10 +601,8 @@ export default function App() {
     }
 
     if (!newCompletedStatus) {
-      // Marked as undone: remove associated expense from /expenses and order.expenses
-      const matchingExpenses = expenses.filter(
-        (e) => (e.notes === target.title || e.id.includes(target.id)) && (!target.orderId || e.orderId === target.orderId)
-      );
+      // Marked as undone: remove associated expense deterministically
+      const matchingExpenses = expenses.filter((e) => matchesRequirementExpense(e, target));
 
       matchingExpenses.forEach((exp) => {
         FirestoreService.deleteExpense(exp.id).catch((e) =>
@@ -620,7 +619,7 @@ export default function App() {
         const updatedOrders = orders.map((o) => {
           if (o.id === targetOrderId && Array.isArray(o.expenses)) {
             const filteredExpenses = o.expenses.filter(
-              (e) => !matchingExpenses.some((m) => m.id === e.id) && e.notes !== target.title
+              (e) => !matchingExpenses.some((m) => m.id === e.id) && !matchesRequirementExpense(e, target)
             );
             const newOrder = { ...o, expenses: filteredExpenses };
             FirestoreService.saveOrder(newOrder).catch(() => {});
@@ -636,6 +635,7 @@ export default function App() {
       const expenseEntry: OrderExpense = {
         id: `exp-chk-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         orderId: target.orderId || undefined,
+        requirementId: target.id,
         amount: expenseAmount,
         notes: target.title,
         date: nowIso,
