@@ -11,6 +11,6 @@ struct SweetBakeWidgetBundle: WidgetBundle {
     var body: some Widget {
         UpcomingOrderWidget()
         NeededAddonsWidget()
+        DailyOverviewWidget()
     }
 }
-
