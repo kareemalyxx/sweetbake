@@ -80,10 +80,10 @@ export const Theme: ThemePalette = {
     border: '#F4B8C440',
   },
   borderRadius: {
-    card: 20,
-    button: 16,
+    card: 16,
+    button: 14,
     pill: 12,
-    input: 14,
+    input: 12,
   },
 };
 

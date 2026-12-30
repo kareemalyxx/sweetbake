@@ -109,13 +109,21 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           onChangeText={setSearch}
         />
         {search.length > 0 && (
-          <TouchableOpacity onPress={() => setSearch('')}>
+          <TouchableOpacity
+            onPress={() => setSearch('')}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityRole="button"
+            accessibilityLabel="Clear search"
+          >
             <Ionicons name="close-circle" size={16} color={Theme.colors.textSecondary} />
           </TouchableOpacity>
         )}
         {onOpenDirectory && (
           <TouchableOpacity
             style={styles.directoryIconBtn}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            accessibilityRole="button"
+            accessibilityLabel="Open customers and couriers directory"
             onPress={() => {
               triggerHaptic.selection();
               onOpenDirectory();

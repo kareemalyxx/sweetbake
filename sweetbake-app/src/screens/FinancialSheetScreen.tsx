@@ -687,6 +687,7 @@ const styles = StyleSheet.create({
   kpiValue: {
     fontSize: 18,
     fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   kpiSubCaption: {
     fontSize: 10,
@@ -728,6 +729,7 @@ const styles = StyleSheet.create({
   netProfitValue: {
     fontSize: 19,
     fontWeight: '900',
+    fontVariant: ['tabular-nums'],
   },
   filterRow: {
     flexDirection: 'row',
