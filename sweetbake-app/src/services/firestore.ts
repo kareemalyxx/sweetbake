@@ -568,6 +568,10 @@ export const FirestoreService = {
       dataToSave.orderId = expense.orderId;
     }
 
+    if (expense.requirementId) {
+      dataToSave.requirementId = expense.requirementId;
+    }
+
     if (expense.createdAt) {
       dataToSave.createdAt = toFirebaseTimestamp(expense.createdAt);
     } else {

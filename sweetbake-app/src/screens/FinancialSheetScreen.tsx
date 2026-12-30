@@ -13,6 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder, OrderExpense, GeneralRequirement } from '../types';
 import { Theme } from '../theme';
 import { triggerHaptic } from '../services/haptics';
+import { getRemainingBalance } from '../utils/calculations';
 
 interface FinancialSheetScreenProps {
   orders: CakeOrder[];
@@ -216,12 +217,7 @@ export const FinancialSheetScreen: React.FC<FinancialSheetScreenProps> = ({
           o.status !== 'Delivered'
         );
       })
-      .reduce((sum, o) => {
-        const remaining = typeof o.remainingPayment === 'number'
-          ? o.remainingPayment
-          : Math.max(0, (o.quotedPrice || 0) - (o.downPayment || 0));
-        return sum + remaining;
-      }, 0);
+      .reduce((sum, o) => sum + getRemainingBalance(o), 0);
 
     const receivedIncome = orders
       .filter((o) => {

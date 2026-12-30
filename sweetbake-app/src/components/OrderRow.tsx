@@ -6,6 +6,7 @@ import { Theme } from '../theme';
 import { StatusPill } from './StatusPill';
 import { NotificationService } from '../services/notifications';
 import { triggerHaptic } from '../services/haptics';
+import { getDeliveryFee, getRemainingBalance } from '../utils/calculations';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -40,10 +41,8 @@ export const OrderRow: React.FC<OrderRowProps> = ({
     Decorating: 'Deliver',
   };
 
-  const deliveryFee = order.fulfillmentType === 'Delivery' ? (order.deliveryCost || 0) : 0;
-  const remaining = order.remainingPayment !== undefined
-    ? order.remainingPayment
-    : Math.max(0, order.quotedPrice + deliveryFee - (order.downPayment || 0));
+  const deliveryFee = getDeliveryFee(order);
+  const remaining = getRemainingBalance(order);
   const totalExpenses = (order.expenses || []).reduce((sum, e) => sum + (e.amount || 0), 0);
   const profit = order.quotedPrice - totalExpenses;
 
