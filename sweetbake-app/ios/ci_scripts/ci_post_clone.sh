@@ -51,3 +51,4 @@ if ! pod install --repo-update; then
 fi
 
 echo "=== Xcode Cloud: ci_post_clone.sh finished successfully ==="
+# Trigger build check
