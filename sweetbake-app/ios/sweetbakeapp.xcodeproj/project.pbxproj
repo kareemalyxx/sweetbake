@@ -16,7 +16,43 @@
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748432D0307B40044C1D9 /* SceneDelegate.swift */; };
+		AABB00010000000000000001 /* SweetBakeWidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000001 /* SweetBakeWidgetBridge.swift */; };
+		AABB00010000000000000002 /* SweetBakeWidgetBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000002 /* SweetBakeWidgetBridge.m */; };
+		AABB00010000000000000011 /* WidgetDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000011 /* WidgetDataModels.swift */; };
+		AABB00010000000000000012 /* SweetBakeWidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000012 /* SweetBakeWidgetIntents.swift */; };
+		AABB00010000000000000013 /* UpcomingOrderWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000013 /* UpcomingOrderWidget.swift */; };
+		AABB00010000000000000014 /* NeededAddonsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000014 /* NeededAddonsWidget.swift */; };
+		AABB00010000000000000015 /* DailyOverviewWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000015 /* DailyOverviewWidget.swift */; };
+		AABB00010000000000000016 /* SweetBakeWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000016 /* SweetBakeWidgetBundle.swift */; };
+		AABB00010000000000000017 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000017 /* Assets.xcassets */; };
+		AABB00010000000000000021 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000021 /* WidgetKit.framework */; };
+		AABB00010000000000000022 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000022 /* SwiftUI.framework */; };
+		AABB00010000000000000031 /* SweetBakeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AABB00020000000000000030 /* SweetBakeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AABB00040000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AABB00070000000000000001;
+			remoteInfo = SweetBakeWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AABB00050000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AABB00010000000000000031 /* SweetBakeWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		01760E18D8D5E20C9BC3CB7D /* Pods-sweetbakeapp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-sweetbakeapp.debug.xcconfig"; path = "Target Support Files/Pods-sweetbakeapp/Pods-sweetbakeapp.debug.xcconfig"; sourceTree = "<group>"; };
@@ -34,6 +70,21 @@
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = sweetbakeapp/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748432D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = sweetbakeapp/SceneDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* sweetbakeapp-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "sweetbakeapp-Bridging-Header.h"; path = "sweetbakeapp/sweetbakeapp-Bridging-Header.h"; sourceTree = "<group>"; };
+		AABB00020000000000000001 /* SweetBakeWidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SweetBakeWidgetBridge.swift; path = sweetbakeapp/SweetBakeWidgetBridge.swift; sourceTree = "<group>"; };
+		AABB00020000000000000002 /* SweetBakeWidgetBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SweetBakeWidgetBridge.m; path = sweetbakeapp/SweetBakeWidgetBridge.m; sourceTree = "<group>"; };
+		AABB00020000000000000003 /* sweetbakeapp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = sweetbakeapp.entitlements; path = sweetbakeapp/sweetbakeapp.entitlements; sourceTree = "<group>"; };
+		AABB00020000000000000011 /* WidgetDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataModels.swift; sourceTree = "<group>"; };
+		AABB00020000000000000012 /* SweetBakeWidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SweetBakeWidgetIntents.swift; sourceTree = "<group>"; };
+		AABB00020000000000000013 /* UpcomingOrderWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingOrderWidget.swift; sourceTree = "<group>"; };
+		AABB00020000000000000014 /* NeededAddonsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeededAddonsWidget.swift; sourceTree = "<group>"; };
+		AABB00020000000000000015 /* DailyOverviewWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyOverviewWidget.swift; sourceTree = "<group>"; };
+		AABB00020000000000000016 /* SweetBakeWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SweetBakeWidgetBundle.swift; sourceTree = "<group>"; };
+		AABB00020000000000000017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AABB00020000000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AABB00020000000000000019 /* SweetBakeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SweetBakeWidgets.entitlements; sourceTree = "<group>"; };
+		AABB00020000000000000021 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		AABB00020000000000000022 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		AABB00020000000000000030 /* SweetBakeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SweetBakeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +93,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D7FA16EB8272E814815274B /* libPods-sweetbakeapp.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AABB00060000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AABB00010000000000000021 /* WidgetKit.framework in Frameworks */,
+				AABB00010000000000000022 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -54,6 +114,9 @@
 				F11748412D0307B40044C1D9 /* AppDelegate.swift */,
 				F11748432D0307B40044C1D9 /* SceneDelegate.swift */,
 				F11748442D0722820044C1D9 /* sweetbakeapp-Bridging-Header.h */,
+				AABB00020000000000000001 /* SweetBakeWidgetBridge.swift */,
+				AABB00020000000000000002 /* SweetBakeWidgetBridge.m */,
+				AABB00020000000000000003 /* sweetbakeapp.entitlements */,
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -68,6 +131,8 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				AABB00020000000000000021 /* WidgetKit.framework */,
+				AABB00020000000000000022 /* SwiftUI.framework */,
 				DF765896BAC524B4F1217149 /* libPods-sweetbakeapp.a */,
 			);
 			name = Frameworks;
@@ -93,6 +158,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07FAE1A68108700A75B9A /* sweetbakeapp */,
+				AABB00030000000000000001 /* SweetBakeWidgets */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
@@ -108,6 +174,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* sweetbakeapp.app */,
+				AABB00020000000000000030 /* SweetBakeWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -137,6 +204,22 @@
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
+		AABB00030000000000000001 /* SweetBakeWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				AABB00020000000000000011 /* WidgetDataModels.swift */,
+				AABB00020000000000000012 /* SweetBakeWidgetIntents.swift */,
+				AABB00020000000000000013 /* UpcomingOrderWidget.swift */,
+				AABB00020000000000000014 /* NeededAddonsWidget.swift */,
+				AABB00020000000000000015 /* DailyOverviewWidget.swift */,
+				AABB00020000000000000016 /* SweetBakeWidgetBundle.swift */,
+				AABB00020000000000000017 /* Assets.xcassets */,
+				AABB00020000000000000018 /* Info.plist */,
+				AABB00020000000000000019 /* SweetBakeWidgets.entitlements */,
+			);
+			path = SweetBakeWidgets;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -152,15 +235,34 @@
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
 				4AB6E05DA84A0A6717CBF183 /* [CP] Embed Pods Frameworks */,
+				AABB00050000000000000001 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				AABB00080000000000000001 /* PBXTargetDependency */,
 			);
 			name = sweetbakeapp;
 			productName = sweetbakeapp;
 			productReference = 13B07F961A680F5B00A75B9A /* sweetbakeapp.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AABB00070000000000000001 /* SweetBakeWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AABB000B0000000000000001 /* Build configuration list for PBXNativeTarget "SweetBakeWidgets" */;
+			buildPhases = (
+				AABB00090000000000000001 /* Sources */,
+				AABB00060000000000000001 /* Frameworks */,
+				AABB000A0000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SweetBakeWidgets;
+			productName = SweetBakeWidgets;
+			productReference = AABB00020000000000000030 /* SweetBakeWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -172,6 +274,10 @@
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1250;
+						ProvisioningStyle = Automatic;
+					};
+					AABB00070000000000000001 = {
+						CreatedOnTools = 16.0;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -190,6 +296,7 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* sweetbakeapp */,
+				AABB00070000000000000001 /* SweetBakeWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -204,6 +311,14 @@
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
 				0C7B9C0B513545388A0613CE /* GoogleService-Info.plist in Resources */,
 				107F05DAF9370870963329BD /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AABB000A0000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AABB00010000000000000017 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -347,10 +462,33 @@
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
 				F11748442D0307B40044C1D9 /* SceneDelegate.swift in Sources */,
 				3A89BABAB05284D58B8925F4 /* ExpoModulesProvider.swift in Sources */,
+				AABB00010000000000000001 /* SweetBakeWidgetBridge.swift in Sources */,
+				AABB00010000000000000002 /* SweetBakeWidgetBridge.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AABB00090000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AABB00010000000000000011 /* WidgetDataModels.swift in Sources */,
+				AABB00010000000000000012 /* SweetBakeWidgetIntents.swift in Sources */,
+				AABB00010000000000000013 /* UpcomingOrderWidget.swift in Sources */,
+				AABB00010000000000000014 /* NeededAddonsWidget.swift in Sources */,
+				AABB00010000000000000015 /* DailyOverviewWidget.swift in Sources */,
+				AABB00010000000000000016 /* SweetBakeWidgetBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AABB00080000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AABB00070000000000000001 /* SweetBakeWidgets */;
+			targetProxy = AABB00040000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
@@ -359,6 +497,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = sweetbakeapp/sweetbakeapp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z74U9VUKSC;
@@ -397,6 +536,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = sweetbakeapp/sweetbakeapp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z74U9VUKSC;
@@ -557,6 +697,59 @@
 			};
 			name = Release;
 		};
+		AABB000C0000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = DeepRose;
+				CODE_SIGN_ENTITLEMENTS = SweetBakeWidgets/SweetBakeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z74U9VUKSC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SweetBakeWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sweetbake.studio.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AABB000C0000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = DeepRose;
+				CODE_SIGN_ENTITLEMENTS = SweetBakeWidgets/SweetBakeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z74U9VUKSC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SweetBakeWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sweetbake.studio.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -574,6 +767,15 @@
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,
 				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AABB000B0000000000000001 /* Build configuration list for PBXNativeTarget "SweetBakeWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AABB000C0000000000000001 /* Debug */,
+				AABB000C0000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
