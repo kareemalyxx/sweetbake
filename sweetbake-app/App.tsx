@@ -22,6 +22,7 @@ import { User } from 'firebase/auth';
 import { Theme } from './src/theme';
 import { triggerHaptic } from './src/services/haptics';
 import { matchesRequirementExpense } from './src/utils/calculations';
+import { WidgetSyncService } from './src/services/widgets';
 
 // Screens
 import { DashboardScreen } from './src/screens/DashboardScreen';
@@ -137,6 +138,13 @@ export default function App() {
       unsubscribeCouriers();
     };
   }, []);
+
+  // Keep iOS WidgetKit extension synced with live orders, checklist requirements, and expenses
+  useEffect(() => {
+    if (orders.length > 0 || requirements.length > 0 || expenses.length > 0) {
+      WidgetSyncService.syncAll(orders, requirements, expenses);
+    }
+  }, [orders, requirements, expenses]);
 
   const loadData = async () => {
     const fetchedOrders = await StorageService.getOrders();
