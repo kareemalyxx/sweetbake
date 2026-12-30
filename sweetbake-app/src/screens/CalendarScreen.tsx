@@ -47,27 +47,6 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
     setCurrentDate(new Date(year, month + 1, 1));
   };
 
-  // Filter orders for the selected day in current month & year
-  const ordersOnSelectedDay = orders.filter((o) => {
-    const d = new Date(o.deliveryDate);
-    return (
-      d.getFullYear() === year &&
-      d.getMonth() === month &&
-      d.getDate() === selectedDay
-    );
-  });
-
-  const monthOrdersCount = orders.filter((o) => {
-    const d = new Date(o.deliveryDate);
-    return d.getFullYear() === year && d.getMonth() === month;
-  }).length;
-
-  const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
-  ];
-  const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
   const monthDayOrdersMap = useMemo(() => {
     const map = new Map<number, CakeOrder[]>();
     orders.forEach((o) => {
@@ -84,6 +63,22 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
     });
     return map;
   }, [orders, year, month]);
+
+  const ordersOnSelectedDay = monthDayOrdersMap.get(selectedDay) || [];
+
+  const monthOrdersCount = useMemo(() => {
+    let count = 0;
+    monthDayOrdersMap.forEach((dayList) => {
+      count += dayList.length;
+    });
+    return count;
+  }, [monthDayOrdersMap]);
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   const getDotsForDay = (day: number) => monthDayOrdersMap.get(day) || [];
 

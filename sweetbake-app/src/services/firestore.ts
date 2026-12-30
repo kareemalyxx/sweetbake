@@ -455,6 +455,7 @@ export const FirestoreService = {
           expenses.push({
             id: docSnap.id,
             orderId: raw.orderId || undefined,
+            requirementId: raw.requirementId || undefined,
             amount: typeof raw.amount === 'number' ? raw.amount : parseFloat(raw.amount || 0),
             notes: raw.notes || '',
             date: toIsoDate(raw.date),
@@ -529,6 +530,7 @@ export const FirestoreService = {
         expenses.push({
           id: docSnap.id,
           orderId: raw.orderId || undefined,
+          requirementId: raw.requirementId || undefined,
           amount: typeof raw.amount === 'number' ? raw.amount : parseFloat(raw.amount || 0),
           notes: raw.notes || '',
           date: toIsoDate(raw.date),
@@ -574,8 +576,9 @@ export const FirestoreService = {
 
     if (expense.createdAt) {
       dataToSave.createdAt = toFirebaseTimestamp(expense.createdAt);
-    } else {
-      // For new documents, set createdAt.
+    } else if (!expense.id.startsWith('exp-deliv-')) {
+      // Only initialize createdAt for new expenses; omit on deterministic merge updates
+      // so Firestore's immutable createdAt rule is never violated.
       dataToSave.createdAt = Timestamp.now();
     }
 
@@ -684,7 +687,8 @@ export const FirestoreService = {
     if (customer.lastOrderDate) dataToSave.lastOrderDate = toFirebaseTimestamp(customer.lastOrderDate);
     if (customer.createdAt) {
       dataToSave.createdAt = toFirebaseTimestamp(customer.createdAt);
-    } else {
+    } else if (!customer.id) {
+      // Only set createdAt when creating a new customer; omit on updates so merge preserves it
       dataToSave.createdAt = Timestamp.now();
     }
     await setDoc(custRef, dataToSave, { merge: true });
@@ -786,7 +790,8 @@ export const FirestoreService = {
     if (courier.lastDeliveryDate) dataToSave.lastDeliveryDate = toFirebaseTimestamp(courier.lastDeliveryDate);
     if (courier.createdAt) {
       dataToSave.createdAt = toFirebaseTimestamp(courier.createdAt);
-    } else {
+    } else if (!courier.id) {
+      // Only set createdAt when creating a new courier; omit on updates so merge preserves it
       dataToSave.createdAt = Timestamp.now();
     }
     await setDoc(courierRef, dataToSave, { merge: true });
