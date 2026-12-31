@@ -39,6 +39,7 @@ export default function App() {
   const [expenses, setExpenses] = useState<OrderExpense[]>([]);
   const [customers, setCustomers] = useState<SavedCustomer[]>([]);
   const [couriers, setCouriers] = useState<SavedCourier[]>([]);
+  const [dataHydrated, setDataHydrated] = useState(false);
 
   // In-App Notification Center
   const [dueNotifications, setDueNotifications] = useState<InAppNotification[]>([]);
@@ -140,8 +141,9 @@ export default function App() {
     };
   }, []);
 
-  // Apply interactive widget taps (status advances & checklist toggles) when opening/resuming app
+  // Apply interactive widget taps (status advances & checklist toggles) only after local hydration completes
   useEffect(() => {
+    if (!dataHydrated) return;
     let active = true;
     const drainWidgetActions = async () => {
       const { statusActions, addonToggles } = await WidgetSyncService.consumePendingActions();
@@ -192,7 +194,7 @@ export default function App() {
       active = false;
       sub.remove();
     };
-  }, []);
+  }, [dataHydrated]);
 
   // Keep iOS WidgetKit extension synced with live orders, checklist requirements, and expenses
   useEffect(() => {
@@ -218,6 +220,7 @@ export default function App() {
     if (fetchedCouriers && fetchedCouriers.length > 0) {
       setCouriers(fetchedCouriers);
     }
+    setDataHydrated(true);
   };
 
   const checkReminders = async () => {
