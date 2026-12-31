@@ -54,3 +54,4 @@ echo "=== Xcode Cloud: ci_post_clone.sh finished successfully ==="
 # Trigger build check
 # Trigger build check 2
 # Trigger build check 3
+# Trigger build check 4
