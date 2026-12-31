@@ -30,6 +30,7 @@
         <key>CFBundleURLSchemes</key>
         <array>
           <string>com.sweetbake.studio</string>
+          <string>sweetbake</string>
         </array>
       </dict>
     </array>
