@@ -830,21 +830,21 @@ const styles = StyleSheet.create({
     marginLeft: 6,
   },
   inlineDeadlineTagText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
   },
   cakeTag: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Theme.colors.lavenderLight,
-    paddingHorizontal: 6,
+    backgroundColor: Theme.colors.warmCaramel + '55',
+    paddingHorizontal: 8,
     paddingVertical: 2,
-    borderRadius: 6,
+    borderRadius: 999,
   },
   cakeTagText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
-    color: Theme.colors.softLilac,
+    color: Theme.colors.deepCocoa,
     maxWidth: 110,
   },
   deadlineBadge: {
@@ -855,7 +855,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   deadlineBadgeText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
   },
   pendingBadge: {
@@ -874,6 +874,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: Theme.colors.deepRose,
+    fontVariant: ['tabular-nums'],
   },
   inputContainer: {
     flexDirection: 'row',
@@ -882,7 +883,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginVertical: 8,
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingVertical: 10,
     borderRadius: Theme.borderRadius.input,
     borderWidth: 1,
     borderColor: Theme.colors.border,
@@ -920,7 +921,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingTop: 4,
-    paddingBottom: 40,
+    paddingBottom: 32,
   },
   row: {
     flexDirection: 'row',

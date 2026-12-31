@@ -53,16 +53,16 @@ export const OrderRow: React.FC<OrderRowProps> = React.memo(({
   };
 
   return (
-    <TouchableOpacity
-      style={styles.container}
-      activeOpacity={0.92}
-      onPress={toggleExpand}
-      accessibilityRole="button"
-      accessibilityLabel={`Order for ${order.customerName}, ${order.status}`}
-      accessibilityHint={isExpanded ? 'Collapses order details' : 'Expands order details'}
-    >
+    <View style={styles.container}>
       {/* Row 1: Customer Full Name (80% width) + Expand/Collapse Indicator */}
-      <View style={styles.nameHeaderRow}>
+      <TouchableOpacity
+        style={styles.nameHeaderRow}
+        activeOpacity={0.75}
+        onPress={toggleExpand}
+        accessibilityRole="button"
+        accessibilityLabel={`Order for ${order.customerName}, ${order.status}`}
+        accessibilityHint={isExpanded ? 'Collapses order details' : 'Expands order details'}
+      >
         <View style={styles.nameContainer}>
           <Text style={styles.customerName} numberOfLines={2}>
             {order.customerName}
@@ -78,7 +78,7 @@ export const OrderRow: React.FC<OrderRowProps> = React.memo(({
             style={{ marginLeft: 6 }}
           />
         </View>
-      </View>
+      </TouchableOpacity>
 
       {/* Row 2: 4 Action Buttons (Copy, WhatsApp, Instagram, Delete) */}
       <View style={styles.actionButtonsRow}>
@@ -349,7 +349,7 @@ export const OrderRow: React.FC<OrderRowProps> = React.memo(({
           )}
         </View>
       )}
-    </TouchableOpacity>
+    </View>
   );
 });
 
@@ -361,10 +361,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: Theme.colors.border,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 3,
+    shadowColor: Theme.colors.textDark,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
     elevation: 2,
   },
   // Row 1: Full name (80%) + Price/Chevron

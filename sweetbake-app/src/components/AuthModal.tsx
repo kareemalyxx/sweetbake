@@ -81,7 +81,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <View style={styles.iconCircle}>
               <Ionicons name="sparkles" size={24} color={Theme.colors.deepRose} />
             </View>
-            <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+            <TouchableOpacity
+              onPress={onClose}
+              style={styles.closeBtn}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              accessibilityRole="button"
+              accessibilityLabel="Close sign in"
+            >
               <Ionicons name="close" size={22} color={Theme.colors.textSecondary} />
             </TouchableOpacity>
           </View>
@@ -198,14 +204,16 @@ const styles = StyleSheet.create({
     maxWidth: 400,
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 24,
+    backgroundColor: Theme.colors.card,
+    borderRadius: Theme.borderRadius.card,
     padding: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.15,
-    shadowRadius: 18,
-    elevation: 8,
+    borderWidth: 1,
+    borderColor: Theme.colors.border,
+    shadowColor: Theme.colors.textDark,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4,
   },
   header: {
     flexDirection: 'row',
@@ -259,7 +267,7 @@ const styles = StyleSheet.create({
     backgroundColor: Theme.colors.cream,
     borderWidth: 1,
     borderColor: Theme.colors.border,
-    borderRadius: 14,
+    borderRadius: Theme.borderRadius.input,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
@@ -267,7 +275,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     backgroundColor: Theme.colors.deepRose,
-    borderRadius: 14,
+    borderRadius: Theme.borderRadius.button,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: 8,

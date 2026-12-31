@@ -805,7 +805,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingTop: 6,
-    paddingBottom: 36,
+    paddingBottom: 32,
   },
   txRow: {
     flexDirection: 'row',

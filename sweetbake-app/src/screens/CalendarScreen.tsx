@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 16,
-    paddingBottom: 40,
+    paddingBottom: 32,
   },
   calendarCard: {
     backgroundColor: Theme.colors.white,

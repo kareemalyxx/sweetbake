@@ -246,15 +246,20 @@ const styles = StyleSheet.create({
   searchBarContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Theme.colors.white,
+    backgroundColor: Theme.colors.glassSurface,
     marginHorizontal: 16,
     marginTop: 10,
     marginBottom: 8,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: Theme.borderRadius.input,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: Theme.colors.border,
+    borderColor: Theme.colors.glassBorder,
+    shadowColor: Theme.colors.textDark,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 1,
   },
   searchInput: {
     flex: 1,
@@ -298,7 +303,7 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingTop: 8,
-    paddingBottom: 90,
+    paddingBottom: 88,
   },
   sectionHeader: {
     marginTop: 6,

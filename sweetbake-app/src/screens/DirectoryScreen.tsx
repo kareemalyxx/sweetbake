@@ -823,7 +823,7 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingHorizontal: 16,
-    paddingBottom: 24,
+    paddingBottom: 32,
     paddingTop: 6,
   },
   emptyContainer: {

@@ -36,6 +36,13 @@ export interface ThemePalette {
     textMauve: string;
     textSecondary: string;
     border: string;
+
+    // Liquid Glass & Home Bakery accents (additive — no existing tokens modified)
+    glassSurface: string;
+    glassBorder: string;
+    glassTintActive: string;
+    warmCaramel: string;
+    deepCocoa: string;
   };
   borderRadius: {
     card: number;
@@ -78,6 +85,12 @@ export const Theme: ThemePalette = {
     textMauve: '#5A4858',
     textSecondary: '#8C7D87',
     border: '#F4B8C440',
+
+    glassSurface: 'rgba(255, 255, 255, 0.84)',
+    glassBorder: 'rgba(255, 255, 255, 0.92)',
+    glassTintActive: 'rgba(219, 112, 147, 0.13)',
+    warmCaramel: '#E0C097',
+    deepCocoa: '#5C3D2E',
   },
   borderRadius: {
     card: 16,

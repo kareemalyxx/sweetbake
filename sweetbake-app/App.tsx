@@ -10,6 +10,7 @@ import {
   ScrollView,
   Image,
   Animated,
+  AppState,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder, GeneralRequirement, RequirementCategory, OrderStatus, OrderExpense, SavedCustomer, SavedCourier } from './src/types';
@@ -136,6 +137,60 @@ export default function App() {
       unsubscribeExpenses();
       unsubscribeCustomers();
       unsubscribeCouriers();
+    };
+  }, []);
+
+  // Apply interactive widget taps (status advances & checklist toggles) when opening/resuming app
+  useEffect(() => {
+    let active = true;
+    const drainWidgetActions = async () => {
+      const { statusActions, addonToggles } = await WidgetSyncService.consumePendingActions();
+      if (!active) return;
+
+      const statusEntries = Object.entries(statusActions);
+      if (statusEntries.length > 0) {
+        setOrders((prev) => {
+          const validStatuses: OrderStatus[] = ['Pending', 'Baking', 'Decorating', 'Delivered'];
+          const updated = prev.map((o) => {
+            const nextStatus = statusActions[o.id];
+            if (nextStatus && validStatuses.includes(nextStatus as OrderStatus)) {
+              const nextOrder = { ...o, status: nextStatus as OrderStatus };
+              FirestoreService.saveOrder(nextOrder).catch(() => {});
+              return nextOrder;
+            }
+            return o;
+          });
+          StorageService.saveOrders(updated).catch(() => {});
+          return updated;
+        });
+      }
+
+      const toggleEntries = Object.entries(addonToggles);
+      if (toggleEntries.length > 0) {
+        setRequirements((prev) => {
+          const updated = prev.map((r) => {
+            if (typeof addonToggles[r.id] === 'boolean') {
+              const nextReq = { ...r, isCompleted: addonToggles[r.id] };
+              FirestoreService.saveRequirement(nextReq).catch(() => {});
+              return nextReq;
+            }
+            return r;
+          });
+          StorageService.saveRequirements(updated).catch(() => {});
+          return updated;
+        });
+      }
+    };
+
+    drainWidgetActions();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        drainWidgetActions();
+      }
+    });
+    return () => {
+      active = false;
+      sub.remove();
     };
   }, []);
 
@@ -933,23 +988,32 @@ export default function App() {
         )}
       </View>
 
-      {/* Bottom Tab Bar */}
-      <View
-        style={[
-          styles.tabBar,
-          {
-            backgroundColor: Theme.colors.card,
-            borderTopColor: Theme.colors.border,
-          },
-        ]}
-      >
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => {
-            triggerHaptic.selection();
-            setActiveTab('Orders');
-          }}
+      {/* Bottom Floating Liquid Glass Tab Bar (inside SafeAreaView — clears Home Indicator) */}
+      <View style={styles.tabBarOuter}>
+        <View
+          style={[
+            styles.tabBar,
+            {
+              backgroundColor: Theme.colors.glassSurface,
+              borderColor: Theme.colors.glassBorder,
+            },
+          ]}
         >
+          <TouchableOpacity
+            style={[
+              styles.tabItem,
+              activeTab === 'Orders' && {
+                backgroundColor: Theme.colors.glassTintActive,
+              },
+            ]}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: activeTab === 'Orders' }}
+            accessibilityLabel="Orders tab"
+            onPress={() => {
+              triggerHaptic.selection();
+              setActiveTab('Orders');
+            }}
+          >
           <Ionicons
             name={activeTab === 'Orders' ? 'gift' : 'gift-outline'}
             size={22}
@@ -974,7 +1038,15 @@ export default function App() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.tabItem}
+          style={[
+            styles.tabItem,
+            activeTab === 'Schedule' && {
+              backgroundColor: Theme.colors.glassTintActive,
+            },
+          ]}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: activeTab === 'Schedule' }}
+          accessibilityLabel="Schedule tab"
           onPress={() => {
             triggerHaptic.selection();
             setActiveTab('Schedule');
@@ -1004,7 +1076,15 @@ export default function App() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.tabItem}
+          style={[
+            styles.tabItem,
+            activeTab === 'Finances' && {
+              backgroundColor: Theme.colors.glassTintActive,
+            },
+          ]}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: activeTab === 'Finances' }}
+          accessibilityLabel="Finances tab"
           onPress={() => {
             triggerHaptic.selection();
             setActiveTab('Finances');
@@ -1034,7 +1114,15 @@ export default function App() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.tabItem}
+          style={[
+            styles.tabItem,
+            activeTab === 'Checklist' && {
+              backgroundColor: Theme.colors.glassTintActive,
+            },
+          ]}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: activeTab === 'Checklist' }}
+          accessibilityLabel="Checklist tab"
           onPress={() => {
             triggerHaptic.selection();
             setActiveTab('Checklist');
@@ -1064,7 +1152,15 @@ export default function App() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.tabItem}
+          style={[
+            styles.tabItem,
+            activeTab === 'Directory' && {
+              backgroundColor: Theme.colors.glassTintActive,
+            },
+          ]}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: activeTab === 'Directory' }}
+          accessibilityLabel="Directory tab"
           onPress={() => {
             triggerHaptic.selection();
             setActiveTab('Directory');
@@ -1092,6 +1188,7 @@ export default function App() {
             Clients
           </Text>
         </TouchableOpacity>
+        </View>
       </View>
 
       {/* In-App Notifications Modal */}
@@ -1414,9 +1511,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   actionIconButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
@@ -1443,19 +1540,33 @@ const styles = StyleSheet.create({
   screenContainer: {
     flex: 1,
   },
+  tabBarOuter: {
+    paddingHorizontal: 14,
+    paddingTop: 6,
+    paddingBottom: 6,
+    backgroundColor: 'transparent',
+  },
   tabBar: {
     flexDirection: 'row',
-    height: 68,
-    borderTopWidth: 1,
-    paddingBottom: 8,
-    paddingTop: 8,
+    height: 62,
+    borderRadius: 999,
+    borderWidth: 1,
+    paddingHorizontal: 6,
+    paddingVertical: 5,
     alignItems: 'center',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
+    shadowColor: Theme.colors.textDark,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
+    shadowRadius: 18,
+    elevation: 6,
   },
   tabItem: {
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
+    height: '100%',
+    borderRadius: 999,
   },
   tabLabel: {
     fontSize: 12,
