@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity, LayoutAnimation, Platform, UIManager } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { StatusPill } from './StatusPill';
 import { NotificationService } from '../services/notifications';
 import { triggerHaptic } from '../services/haptics';
@@ -379,10 +379,9 @@ const styles = StyleSheet.create({
     paddingRight: 6,
   },
   customerName: {
+    ...Typography.title3,
     fontSize: 16,
-    fontWeight: '800',
     color: Theme.colors.textDark,
-    lineHeight: 21,
   },
   priceAndChevron: {
     width: '20%',
@@ -391,10 +390,9 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   price: {
-    fontSize: 15,
-    fontWeight: '800',
+    ...Typography.headline,
+    ...Typography.numeric,
     color: Theme.colors.deepRose,
-    fontVariant: ['tabular-nums'],
   },
   // Row 2: 4 Action Buttons
   actionButtonsRow: {
@@ -453,7 +451,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   scheduleDateText: {
-    fontSize: 12,
+    ...Typography.footnote,
     fontWeight: '600',
     color: Theme.colors.textDark,
   },
@@ -508,11 +506,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   expandedSectionTitle: {
-    fontSize: 12,
-    fontWeight: '800',
+    ...Typography.overline,
+    fontSize: 11,
     color: Theme.colors.deepRose,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
   },
   editOrderBtn: {
     flexDirection: 'row',
@@ -542,15 +538,12 @@ const styles = StyleSheet.create({
     width: '46%',
   },
   prepLabel: {
-    fontSize: 10,
-    fontWeight: '700',
+    ...Typography.overline,
     color: Theme.colors.textSecondary,
-    textTransform: 'uppercase',
     marginBottom: 2,
-    letterSpacing: 0.3,
   },
   prepValue: {
-    fontSize: 13,
+    ...Typography.subhead,
     fontWeight: '700',
     color: Theme.colors.textDark,
   },
@@ -624,16 +617,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   financeLabel: {
-    fontSize: 10,
+    ...Typography.overline,
+    textTransform: 'none',
+    letterSpacing: 0.2,
     color: Theme.colors.textSecondary,
-    fontWeight: '600',
     marginBottom: 2,
   },
   financeValue: {
-    fontSize: 12,
+    ...Typography.footnote,
+    ...Typography.numeric,
     fontWeight: '700',
     color: Theme.colors.textDark,
-    fontVariant: ['tabular-nums'],
   },
   imageGallerySection: {
     marginTop: 4,

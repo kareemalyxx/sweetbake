@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { triggerHaptic } from '../services/haptics';
 
 interface EmptyStateProps {
@@ -139,17 +139,15 @@ const styles = StyleSheet.create({
     right: 16,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '800',
+    ...Typography.title3,
     color: Theme.colors.textDark,
     textAlign: 'center',
     marginBottom: 6,
   },
   subtitle: {
-    fontSize: 13,
+    ...Typography.subhead,
     color: Theme.colors.textSecondary,
     textAlign: 'center',
-    lineHeight: 18,
     maxWidth: 280,
     marginBottom: 16,
   },
@@ -167,8 +165,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   actionText: {
+    ...Typography.headline,
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
   },
 });

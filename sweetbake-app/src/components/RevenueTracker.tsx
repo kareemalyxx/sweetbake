@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { triggerHaptic } from '../services/haptics';
 
 interface RevenueTrackerProps {
@@ -389,8 +389,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   title: {
-    fontSize: 15,
-    fontWeight: '800',
+    ...Typography.headline,
     color: Theme.colors.textDark,
   },
   tapToViewPill: {
@@ -403,15 +402,16 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   tapToViewText: {
-    fontSize: 10,
-    fontWeight: '800',
+    ...Typography.overline,
+    textTransform: 'none',
+    letterSpacing: 0.2,
     color: Theme.colors.deepRose,
   },
   totalText: {
-    fontSize: 12,
+    ...Typography.footnote,
+    ...Typography.numeric,
     color: Theme.colors.textSecondary,
     marginTop: 2,
-    fontVariant: ['tabular-nums'],
   },
   percentBadge: {
     backgroundColor: Theme.colors.lavenderLight,
@@ -421,7 +421,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   percentText: {
-    fontSize: 11,
+    ...Typography.caption,
+    ...Typography.numeric,
     fontWeight: '700',
     color: Theme.colors.softLilac,
   },
@@ -465,16 +466,15 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   subLabel: {
+    ...Typography.caption,
     flex: 1,
-    fontSize: 11,
     color: Theme.colors.textSecondary,
-    fontWeight: '600',
   },
   subValue: {
-    fontSize: 14,
+    ...Typography.bodyMedium,
+    ...Typography.numeric,
     fontWeight: '800',
     color: Theme.colors.textDark,
-    fontVariant: ['tabular-nums'],
   },
   modalContainer: {
     flex: 1,
@@ -503,12 +503,11 @@ const styles = StyleSheet.create({
     borderBottomColor: Theme.colors.border,
   },
   modalTitle: {
-    fontSize: 18,
-    fontWeight: '800',
+    ...Typography.title2,
     color: Theme.colors.textDark,
   },
   modalSubtitle: {
-    fontSize: 12,
+    ...Typography.footnote,
     color: Theme.colors.textSecondary,
     marginTop: 2,
   },
@@ -562,14 +561,15 @@ const styles = StyleSheet.create({
     borderColor: Theme.colors.border,
   },
   metricLabel: {
-    fontSize: 10,
-    fontWeight: '600',
+    ...Typography.overline,
+    textTransform: 'none',
+    letterSpacing: 0.2,
     color: Theme.colors.textSecondary,
     marginTop: 6,
   },
   metricValue: {
-    fontSize: 15,
-    fontWeight: '800',
+    ...Typography.headline,
+    ...Typography.numeric,
     color: Theme.colors.textDark,
     marginTop: 2,
   },
@@ -585,12 +585,12 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   chartTitle: {
-    fontSize: 15,
-    fontWeight: '800',
+    ...Typography.headline,
     color: Theme.colors.textDark,
   },
   chartSubtitle: {
-    fontSize: 11,
+    ...Typography.caption,
+    fontWeight: '500',
     color: Theme.colors.textSecondary,
     marginTop: 2,
   },

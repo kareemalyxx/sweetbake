@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { OrderStatus } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 
 interface StatusPillProps {
   status: OrderStatus;
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   text: {
-    fontSize: 12,
+    ...Typography.caption,
     fontWeight: '700',
   },
 });

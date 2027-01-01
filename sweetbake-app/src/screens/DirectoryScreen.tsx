@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SavedCustomer, SavedCourier, CakeOrder } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { triggerHaptic } from '../services/haptics';
 
 interface DirectoryScreenProps {
@@ -752,12 +752,11 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   headerTitle: {
-    fontSize: 22,
-    fontWeight: '800',
+    ...Typography.title1,
     color: Theme.colors.textDark,
   },
   headerSubtitle: {
-    fontSize: 12,
+    ...Typography.footnote,
     color: Theme.colors.textSecondary,
     marginTop: 2,
   },
@@ -770,8 +769,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   addBtnText: {
+    ...Typography.footnote,
     color: '#FFFFFF',
-    fontSize: 12,
     fontWeight: '700',
   },
   tabSwitcher: {

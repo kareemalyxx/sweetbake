@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { OrderRow } from '../components/OrderRow';
 import { OrderModal } from '../components/OrderModal';
 import { triggerHaptic } from '../services/haptics';
@@ -286,12 +286,11 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   monthTitle: {
-    fontSize: 18,
-    fontWeight: '800',
+    ...Typography.title2,
     color: Theme.colors.textDark,
   },
   monthSubtitle: {
-    fontSize: 12,
+    ...Typography.footnote,
     color: Theme.colors.textSecondary,
     marginTop: 2,
   },
@@ -313,9 +312,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   dayLabel: {
+    ...Typography.caption,
     width: `${100 / 7}%`,
     textAlign: 'center',
-    fontSize: 11,
     fontWeight: '700',
     color: Theme.colors.textSecondary,
   },
@@ -340,7 +339,8 @@ const styles = StyleSheet.create({
     borderColor: Theme.colors.pastelRose,
   },
   dayNumber: {
-    fontSize: 13,
+    ...Typography.subhead,
+    ...Typography.numeric,
     fontWeight: '600',
     color: Theme.colors.textDark,
   },
@@ -370,12 +370,11 @@ const styles = StyleSheet.create({
     marginVertical: 10,
   },
   scheduleTitle: {
-    fontSize: 16,
-    fontWeight: '800',
+    ...Typography.title3,
     color: Theme.colors.textDark,
   },
   scheduleSubtitle: {
-    fontSize: 12,
+    ...Typography.footnote,
     color: Theme.colors.textSecondary,
     marginTop: 2,
   },
@@ -388,7 +387,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   addBakeText: {
-    fontSize: 12,
+    ...Typography.footnote,
     fontWeight: '700',
     color: Theme.colors.deepRose,
   },
@@ -401,7 +400,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   emptyDayText: {
-    fontSize: 13,
+    ...Typography.subhead,
     color: Theme.colors.textSecondary,
     fontWeight: '600',
   },

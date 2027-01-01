@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder, OrderStatus } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { OrderRow } from '../components/OrderRow';
 import { NextSevenDaysWidget } from '../components/NextSevenDaysWidget';
 import { RevenueTracker } from '../components/RevenueTracker';
@@ -310,8 +310,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitle: {
-    fontSize: 14,
-    fontWeight: '800',
+    ...Typography.headline,
     color: Theme.colors.textMauve,
   },
   fab: {

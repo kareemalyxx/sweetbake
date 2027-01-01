@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { CakeOrder } from '../types';
-import { Theme } from '../theme';
+import { Theme, Typography } from '../theme';
 import { triggerHaptic } from '../services/haptics';
 
 interface NextSevenDaysWidgetProps {
@@ -170,12 +170,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontSize: 15,
-    fontWeight: '800',
+    ...Typography.headline,
     color: Theme.colors.textDark,
   },
   subtitle: {
-    fontSize: 12,
+    ...Typography.footnote,
     color: Theme.colors.textSecondary,
     marginTop: 2,
   },
@@ -188,7 +187,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: {
-    fontSize: 14,
+    ...Typography.bodyMedium,
+    ...Typography.numeric,
     fontWeight: '800',
     color: Theme.colors.deepRose,
   },
@@ -201,8 +201,8 @@ const styles = StyleSheet.create({
     borderRadius: Theme.borderRadius.pill,
   },
   clearFilterText: {
-    fontSize: 11,
-    fontWeight: '800',
+    ...Typography.caption,
+    fontWeight: '700',
     color: Theme.colors.deepRose,
   },
   timeline: {

@@ -1,3 +1,89 @@
+import { TextStyle } from 'react-native';
+
+export interface TypographyScale {
+  display: TextStyle;
+  title1: TextStyle;
+  title2: TextStyle;
+  title3: TextStyle;
+  headline: TextStyle;
+  body: TextStyle;
+  bodyMedium: TextStyle;
+  subhead: TextStyle;
+  footnote: TextStyle;
+  caption: TextStyle;
+  overline: TextStyle;
+  numeric: TextStyle;
+}
+
+export const Typography: TypographyScale = {
+  display: {
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: '800',
+    letterSpacing: -0.6,
+  },
+  title1: {
+    fontSize: 24,
+    lineHeight: 30,
+    fontWeight: '800',
+    letterSpacing: -0.4,
+  },
+  title2: {
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '700',
+    letterSpacing: -0.3,
+  },
+  title3: {
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: '700',
+    letterSpacing: -0.2,
+  },
+  headline: {
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: '700',
+    letterSpacing: -0.1,
+  },
+  body: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '400',
+  },
+  bodyMedium: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '600',
+  },
+  subhead: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '500',
+  },
+  footnote: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: '500',
+  },
+  caption: {
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  overline: {
+    fontSize: 10,
+    lineHeight: 13,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
+  numeric: {
+    fontVariant: ['tabular-nums'],
+  },
+};
+
 export interface ThemePalette {
   colors: {
     // Brand pink & pastel tones
@@ -50,6 +136,7 @@ export interface ThemePalette {
     pill: number;
     input: number;
   };
+  typography: TypographyScale;
 }
 
 export const Theme: ThemePalette = {
@@ -98,6 +185,7 @@ export const Theme: ThemePalette = {
     pill: 12,
     input: 12,
   },
+  typography: Typography,
 };
 
 export const LightTheme = Theme;
